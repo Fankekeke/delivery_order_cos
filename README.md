@@ -1,42 +1,17 @@
-### 基于SpringBoot + Vue的众包配送接单小程序.
+![](https://img.shields.io/badge/License-MIT-blue.svg)
 
-同城货运、众包配送、车货匹配平台、物流抢单、运力调度、闪送系统。
+![](https://img.shields.io/badge/Version-1.0.0-brightgreen.svg)
 
-###### 管理员：
-公告信息 、用户地址 、优惠券管理 、订单评价 、兑换记录 、物品管理 、订单管理 、员工管理 、员工收益 、用户管理 、提现记录 、员工审核 、接单中心 、投诉记录 、消息通知 、社区论坛 、贴子回复 、价格规则 、配送排行、数据统计。
+![](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
 
-###### 用户/配送员：
-小程序账户注册登录、个人信息修改、优惠券兑换、地址管理、我的订单、我的收益、消息通知、社区论坛、发帖回复、积分兑换、我的优惠券、下单配送计算、在线沟通、申请配送员、在线接单、订单评价、订单投诉。
+# 基于 SpringBoot + Vue  的众包配送接单小程序
 
-##### 账户管理与准入审核
-###### 用户/员工管理： 统一管控配送员与客户账号，支持多角色注册及基本资料维护。
+用户/配送员小程序 · 平台管理后台 | 智能派单 · 实时轨迹 · 抢单大厅 · 动态计价 · 佣金结算 · 社区互动
 
-###### 员工审核/申请： 严格把控配送员入驻资质，通过后台审核机制确保运力团队合规。
-
-###### 地址管理： 提供多地址录入与地图选址，为配送路径规划提供精准的坐标支撑。
-
-##### 核心业务与调度中心
-###### 下单/接单中心： 用户在线提交配送需求，系统实时推送到接单大厅供配送员抢单。
-
-###### 订单/价格规则： 灵活设定计费策略与里程计价，实现自动算费与全流程订单状态追踪。
-
-###### 配送排行： 实时展示配送效率与单量排行，通过竞争激励机制提升运力响应速度。
-
-##### 金融激励与运营体系
-###### 优惠券/兑换： 建立积分兑换与优惠促销体系，通过营销手段提升用户黏性与下单率。
-
-###### 收益/提现记录： 自动结算配送员每单收益，提供明细查询与安全的资金提现流程。
-
-###### 数据统计： 聚合交易额、订单量等核心指标，通过可视化图表辅助经营策略调整。
-
-##### 互动沟通与服务保障
-###### 社区论坛/贴子： 提供师生/邻里交流版块，支持发帖讨论，构建活跃的物流生态社区。
-
-###### 在线沟通/通知： 实现用户与配送员实时互联，通过消息推送确保关键信息即时送达。
-
-###### 投诉/评价管理： 记录用户真实反馈并处理服务纠纷，保障配送服务质量与平台声誉。
+本项目是一套面向同城即时配送场景的众包配送接单小程序，采用前后端分离架构，覆盖**管理员、用户、配送员**三类核心角色。系统围绕"用户下单、智能派单、骑手接单、实时轨迹、订单完成、佣金结算"的核心业务流程设计，支持帮我送、帮我买、代取快递、同城急件等多种配送场景，构建"用户—配送员—平台"三端协同的众包配送服务平台。
 
 #### 安装环境
+️**注意**：请确保您的开发环境已安装以下依赖。
 
 JAVA 环境 
 
@@ -44,24 +19,148 @@ Node.js环境 [https://nodejs.org/en/] 选择14.17
 
 Yarn 打开cmd， 输入npm install -g yarn !!!必须安装完毕nodejs
 
-Mysql 数据库 [https://blog.csdn.net/qq_40303031/article/details/88935262] 一定要把账户和密码记住
+Mysql 数据库 一定要把账户和密码记住
 
 redis
 
-Idea 编译器 [https://blog.csdn.net/weixin_44505194/article/details/104452880]
+Idea 编译器
 
-WebStorm OR VScode 编译器 [https://www.jianshu.com/p/d63b5bae9dff]
+WebStorm OR VScode 编译器
 
 #### 采用技术及功能
 
 后端：SpringBoot、MybatisPlus、MySQL、Redis、
 前端：Vue、Apex、Antd、Axios
 
-平台前端：vue(框架) + vuex(全局缓存) + rue-router(路由) + axios(请求插件) + apex(图表)  + antd-ui(ui组件)
+平台前端：vue(框架) + vuex(全局缓存) + rue-router(路由) + axios(请求插件) + apex(图表)  + antd-ui(ui组件) + 百度地图 API
 
 平台后台：springboot(框架) + redis(缓存中间件) + shiro(权限中间件) + mybatisplus(orm) + restful风格接口 + mysql(数据库)
 
 开发环境：windows10 or windows7 ， vscode or webstorm ， idea + lambok
+
+---
+
+## 核心特性
+
+- **众包抢单**：支持配送员在接单大厅自主抢单，也支持系统根据配送员位置、负载、评分等因素智能派单，灵活适配不同运营策略。
+- **动态配送费计价**：支持按距离、重量、物品类型、时段、天气等多维度配置价格规则，自动计算配送费用，支持动态调价与区域差异化定价。
+- **完整的订单生命周期**：覆盖订单创建→支付→待接单→已接单→取件中→配送中→已送达→完成评价全流程，支持订单取消、改派、异常处理。
+- **配送员审核与认证体系**：配送员需提交实名认证信息申请成为配送员，管理员审核通过后开放接单权限，支持配送员信用评分与等级管理。
+- **佣金结算与提现**：配送员完成订单后自动结算佣金，支持收益明细查看、提现申请、管理员审核提现记录，资金流转清晰透明。
+- **优惠券与积分营销**：支持优惠券发放与兑换、积分商城兑换，支持新人立减、满减活动等营销工具，助力平台拉新与用户留存。
+- **社区论坛互动**：内置社区论坛模块，用户与配送员可发帖、回复互动，构建平台社区生态，增强用户粘性。
+---
+
+## 适用场景
+
+- 同城跑腿配送平台
+- 校园代取代送服务
+- 社区便民配送服务
+- 同城急件/文件配送
+- 商超代购代送服务
+- 众包物流运力平台
+---
+
+## 功能模块概览
+
+## 管理员端
+
+管理员为平台运营中枢，负责全局管控与调度：
+
+### 平台配置与公告
+
+- **公告信息**：发布与管理平台公告，包括公告标题、内容、类型（活动通知/系统维护/规则变更）、发布时间、置顶状态、可见范围，支持公告编辑与删除。
+- **价格规则**：配置配送费计价规则，包括起步价、距离单价、重量单价、时段加价（夜间/高峰）、天气加价、区域差异化定价，支持多套规则切换。
+- **消息通知**：管理平台消息通知模板，包括订单状态通知、审核结果通知、提现到账通知、活动推送等，支持推送记录查看。
+
+### 用户与配送员管理
+
+- **用户管理**：管理注册用户，包括用户ID、用户名、手机号、注册时间、账户状态，支持用户信息查询、账户冻结/解冻。
+- **员工管理**：管理平台内部员工（运营人员/客服人员），包括员工账号、姓名、岗位、权限配置，支持员工增删改查。
+- **员工审核**：审核用户提交的配送员申请，查看申请信息（姓名、身份证号、联系方式、认证照片等），支持审核通过/驳回，审核通过后开放接单权限。
+- **用户地址**：查看用户收货地址数据，包括用户、收货人、联系电话、收货地址、默认地址标识，支持地址数据管理。
+
+### 订单与配送管理
+
+- **订单管理**：查看全平台订单，包括订单号、下单用户、配送员、订单金额、配送费、订单状态、下单时间，支持订单详情查看、订单筛选、手动派单、订单改派、异常订单处理。
+- **接单中心**：查看当前待接单订单列表，包括订单信息、发布位置、配送距离、预估配送费，支持管理员手动指派配送员。
+- **订单评价**：查看用户对订单/配送员的评价，包括评价内容、评分、评价时间、关联订单，支持评价审核与违规评价处理。
+- **投诉记录**：查看用户投诉记录，包括投诉订单、投诉内容、投诉类型、投诉时间、处理状态，支持投诉处理与回复。
+- **配送排行**：查看配送员配送数据统计排行，包括配送单数、配送里程、用户评分、收入排行，支持按日/周/月筛选。
+
+### 物品与营销
+
+- **物品管理**：管理物品类型字典，包括物品分类（文件/食品/日用品/数码/鲜花等）、分类图标、排序，支持分类增删改查。
+- **优惠券管理**：管理平台优惠券，包括优惠券名称、优惠类型（满减/折扣/无门槛）、优惠金额/折扣、使用门槛、有效期、发放数量、领取条件，支持优惠券发放与下架。
+- **兑换记录**：查看用户积分兑换记录，包括兑换用户、兑换商品、消耗积分、兑换时间、兑换状态，支持兑换订单管理。
+
+### 财务与数据
+
+- **员工收益**：查看配送员收益明细，包括配送员、订单佣金、奖励金额、扣款、累计收益，支持收益统计与导出。
+- **提现记录**：查看配送员提现申请记录，包括提现人、提现金额、提现状态（待审核/已打款/已驳回）、申请时间，支持提现审核与打款操作。
+- **数据统计**：综合数据看板，展示核心运营指标（今日订单数/今日交易额/活跃用户数/在线配送员数/待处理投诉），支持订单趋势、配送员业绩对比、用户增长分析、营收统计、优惠券使用分析等多维度图表展示，支持报表导出。
+
+### 社区与沟通
+
+- **社区论坛**：管理社区帖子分类，包括分类名称、排序、状态，支持分类增删改查；查看全平台帖子，支持帖子审核、置顶、删除。
+- **贴子回复**：查看用户对帖子的回复，包括回复内容、回复人、回复时间，支持回复审核与违规回复处理。
+
+## 用户/配送员小程序端
+
+用户与配送员共用小程序端，根据角色权限展示不同功能模块：
+
+### 账户与个人
+
+- **小程序账户注册登录**：支持手机号+验证码注册与登录，支持微信授权一键登录，支持找回密码。
+- **个人信息修改**：查看与编辑个人基本信息，包括用户名、手机号、头像、性别，支持信息修改。
+- **地址管理**：管理收货/取货地址，包括新增、编辑、删除地址，设置默认地址，支持地图选点与手动输入。
+
+### 下单与订单
+
+- **下单配送计算**：选择服务类型（帮我送/帮我买/代取快递/同城急件），填写取货地址与送达地址、物品信息、期望送达时间、备注，系统根据距离/重量/时段自动计算配送费，支持在线支付提交订单。
+- **我的订单**：查看个人订单列表，包括待支付、待接单、已接单、取件中、配送中、已完成、已取消订单，支持订单详情查看、实时查看配送员位置与配送轨迹、订单取消（待支付/待接单状态）。
+- **订单评价**：对已完成订单进行评价，包括评分（1-5星）、评价内容、评价图片，支持对配送员服务进行评价。
+- **订单投诉**：对问题订单发起投诉，选择投诉类型（延迟送达/物品损坏/服务态度等），填写投诉内容，支持投诉进度查看。
+- **在线沟通**：与配送员/用户在线即时沟通，支持文字、图片消息，订单完成后聊天记录留存。
+
+### 配送员专属功能
+
+- **申请配送员**：提交配送员认证申请，填写真实姓名、身份证号、联系方式，上传身份证照片等认证材料，等待管理员审核。
+- **在线接单**：审核通过后进入接单大厅，查看附近待接单订单列表（订单信息、配送距离、预估配送费），支持抢单接单；已接订单支持状态更新（已接单→到达取货点→取货完成→配送中→已送达）。
+- **我的收益**：查看个人收益明细，包括每笔订单佣金、奖励金额、累计收益、可提现余额，支持提现申请与提现记录查看。
+
+### 营销与社区
+
+- **我的优惠券**：查看个人持有的优惠券列表，包括优惠券名称、优惠内容、使用门槛、有效期、使用状态，支持下单时选择优惠券抵扣。
+- **优惠券兑换**：通过积分兑换或活动领取优惠券，支持优惠券兑换记录查看。
+- **积分兑换**：浏览积分商城，查看可兑换商品与所需积分，支持积分兑换下单。
+- **消息通知**：接收订单状态变更通知、审核结果通知、提现到账通知、平台公告、社区回复通知等，支持消息列表查看与已读标记。
+- **社区论坛**：浏览社区帖子，支持发帖（分享经验/求助/反馈）、查看帖子列表、点赞、评论回复，与其他用户/配送员互动。
+
+---
+
+## 项目结构
+
+```text
+pharmacy-dispensing-system/
+├── backend/            # 后端 API 服务
+│   ├── src/
+│   │   ├── controllers/  # 控制器
+│   │   ├── models/       # 数据模型
+│   │   ├── routes/       # 路由
+│   │   └── services/     # 业务逻辑
+│   └── package.json
+├── frontend/           # 前端 Web 应用
+│   ├── src/
+│   │   ├── views/      # 页面视图
+│   │   ├── components/ # 公共组件
+│   │   └── store/      # 状态管理
+│   └── package.json
+├── docs/               # 项目文档与 API 接口说明
+├── LICENSE
+└── README.md
+```
+---
 
 
 #### 前台启动方式
@@ -71,36 +170,33 @@ WebStorm OR VScode 编译器 [https://www.jianshu.com/p/d63b5bae9dff]
 #### 默认后台账户密码
 [管理员]
 admin
-1234qwer
+123456
 
 [用户]
-微信登录
+fank
+123456
 
 #### 项目截图
-暂无
+|  |  |
+|---------------------|---------------------|
+| ![](./assets/image%20(1).png) | ![](./assets/image%20(2).png) |
+| ![](./assets/image%20(3).png) | ![](./assets/image%20(4).png) |
+| ![](./assets/image%20(5).png) | ![](./assets/image%20(6).png) |
+| ![](./assets/image%20(7).png) | ![](./assets/image%20(8).png) |
+| ![](./assets/image%20(9).png) | ![](./assets/image%20(10).png) |
+| ![](./assets/image%20(11).png) | ![](./assets/image%20(12).png) |
+| ![](./assets/image%20(13).png) | ![](./assets/image%20(14).png) |
+| ![](./assets/image%20(15).png) | ![](./assets/image%20(16).png) |
+| ![](./assets/image%20(17).png) | ![](./assets/image%20(18).png) |
 
 |  |  |
 |---------------------|---------------------|
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/f0aae20c-0515-4bba-b0d2-e8ba34321cd8.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/17936bec-d97b-4e93-97e8-d2c635279193.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/ed7dfc29-baeb-4c89-8985-5bc1f36bee6d.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/410dbf7e-87be-4e04-a72b-21596e8e5d72.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/e1707f76-25ce-4f5c-a9ef-afdc9e3c9cd7.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/236b98a4-b5c5-4a00-939a-d360876f86f6.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/e82bf34b-5ab4-49d9-b240-9f34a6c7b622.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/167fd88b-dea6-4cb3-8445-b68503be6112.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/db6dfb84-1ba5-4607-9752-13139fb08a6c.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/85c27f73-60ae-488e-9624-3fac70ff6f9c.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/d05fd435-34cc-4839-9607-98ee1450146d.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/063c5404-857b-458a-811b-d38a596c4522.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/c4a82bac-17c8-4a87-a358-d09407cb5bb1.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/03e0f4d5-7e36-46d4-a768-45d4c2031a8f.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/99734fec-0640-4d51-acc4-5cdacf9e39fc.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/fa261320-6ddd-4062-bfa7-2428ac51e867.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/77866c9f-07d8-42ea-8f1d-e60893611b32.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/f8b8155d-9792-43e8-99a2-446e2b52cda8.png) |
-
-|  |  |
-|---------------------|---------------------|
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/5895f2b0-eead-4750-96e3-295132c74a46.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/ffb261a9-8fc2-445a-8a89-d48a9c881d55.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/4305d395-23e2-40ea-8594-5467b1c3bbbe.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/db14dcf3-b919-4607-898f-cc8fdb000233.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/932f8e6c-b09b-4673-932c-78a8afff9062.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/b54cfd86-5843-48a6-8016-48bb9f9ca39a.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/89b86181-eb7a-4a13-a4eb-681fdd91dc24.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/a6e218ec-7bdb-4f95-b6a2-d71f6729498b.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/004a760d-16c3-4ee6-b5af-227005f2c87d.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/91432dd2-a237-4b80-b3d6-5e04efbce207.png) |
-| ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/0d5417e1-4e2a-454c-bbbb-1323980a2d85.png) | ![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/68231e46-283f-46c1-b6ae-dab14bfd0ca0.png) |
-
-![](https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/work/936e9baf53eb9a217af4f89c616dc19.png)
+| ![](./assets/app_image%20(1).png) | ![](./assets/app_image%20(2).png) |
+| ![](./assets/app_image%20(3).png) | ![](./assets/app_image%20(4).png) |
+| ![](./assets/app_image%20(5).png) | ![](./assets/app_image%20(6).png) |
+| ![](./assets/app_image%20(7).png) | ![](./assets/app_image%20(8).png) |
+| ![](./assets/app_image%20(9).png) | ![](./assets/app_image%20(10).png) |
+| ![](./assets/app_image%20(11).png) | ![](./assets/app_image%20(12).png) |
 
 #### 演示视频
 
@@ -118,7 +214,10 @@ WeChat: `Storm_Berserker`
 
 > 项目部署调试不好包退！功能逻辑没讲明白包退！
 
+<div align=center><img align="center" src="./assets/product_word.png" alt="fankekeke" /></div>
+
 #### 其它资源
+[2026年-答辩顺利通过-客户评价🀄](https://berserker287.github.io/2026/06/29/2026%E5%B9%B4%E7%AD%94%E8%BE%A9%E9%A1%BA%E5%88%A9%E9%80%9A%E8%BF%87/)
 
 [2025年-答辩顺利通过-客户评价🍜](https://berserker287.github.io/2025/06/18/2025%E5%B9%B4%E7%AD%94%E8%BE%A9%E9%A1%BA%E5%88%A9%E9%80%9A%E8%BF%87/)
 
@@ -142,4 +241,8 @@ WeChat: `Storm_Berserker`
 
 More info: [悲伤的橘子树](https://berserker287.github.io/)
 
-<p><img align="center" src="https://fank-bucket-oss.oss-cn-beijing.aliyuncs.com/img/%E5%90%88%E4%BD%9C%E7%89%A9%E6%96%99%E6%A0%B7%E5%BC%8F%20(3).png" alt="fankekeke" /></p>
+<div align="center"><img align="center" src="./assets/chat_qr_code.png" alt="fankekeke" width=250 /></div>
+
+<p><img align="center" src="./assets/wechat_group.png" alt="fankekeke" /></p>
+
+**感谢查看**
